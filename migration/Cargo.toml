@@ -28,4 +28,5 @@ features = [
 ]
 
 [dependencies.sea-orm]
+version = "^0.12.0"
 features = ["debug-print"]

@@ -19,10 +19,13 @@ entity = { path = "./entity" }
 enum-primitive-derive = "0.3.0"
 env_logger = "0.10.1"
 futures = "0.3.30"
+hex = "0.4"
+jsonwebtoken = "8"
 log = "0.4.17"
 migration = { path = "./migration" }
 num-traits = "0.2.17"
 rand = "0.8.5"
+reqwest = { version = "0.12", features = ["json"] }
 sea-orm = { version = "^0.12.0", features = [
     "sqlx-sqlite",
     "runtime-tokio-native-tls",

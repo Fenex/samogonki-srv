@@ -398,6 +398,12 @@ fn next<'a, F: FromStr>(mut iter: impl Iterator<Item = &'a str>) -> Option<F> {
     iter.next()?.parse::<F>().ok()
 }
 
+#[derive(Debug, Serialize, Deserialize)]
+pub struct Claims {
+    pub sub: String,
+    pub exp: u64,
+}
+
 #[cfg(test)]
 mod tests {
     use crate::data::{GameType, Language, PacketType, Player, PlayerTurnInfo};

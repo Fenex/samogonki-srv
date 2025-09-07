@@ -36,7 +36,7 @@ pub fn config(cfg: &mut web::ServiceConfig) {
     cfg.service(web::resource("/").route(web::get().to(index::get)));
     // cfg.service(web::scope("/archive").configure(archive::config));
     cfg.service(web::scope("/games").configure(game::config));
-    cfg.service(web::scope("/game-on-line/default.asp").configure(samogonki::config));
+    cfg.service(web::scope("/game-on-line").configure(samogonki::config));
     cfg.service(web::scope("/auth").configure(auth::config));
     cfg.service(web::scope("/users").configure(users::config));
     cfg.service(web::scope("/rating").configure(rating::config));

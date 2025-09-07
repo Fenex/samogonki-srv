@@ -61,10 +61,18 @@ async fn main() -> Result<(), StartUpError> {
         .find(|(k, _)| k == "STEAM_API_KEY")
         .map(|(_, v)| &*v.leak());
 
+    let app_id = std::env::vars()
+        .find(|(k, _)| k == "STEAM_APP_ID")
+        .map(|(_, v)| &*v.leak());
+
+    let jwt_secret = std::env::vars()
+        .find(|(k, _)| k == "JWT_SECRET")
+        .map(|(_, v)| &*v.leak());
+
     let db = Database::connect(database_url).await?;
     Migrator::up(&db, None).await?;
 
-    let registry = Data::new(Registry { steam_key, db });
+    let registry = Data::new(Registry { steam_key, app_id, jwt_secret, db });
 
     let srv = HttpServer::new(move || {
         app!()
